@@ -1,0 +1,125 @@
+:root {
+  --bg: #0f172a;
+  --card: #0b1220;
+  --accent: #60a5fa;
+  --muted: #9aa4b2;
+  --glass: rgba(255,255,255,0.03);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #071226 0%, #081322 100%);
+  color: #e6eef8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+}
+
+h1 {
+  margin: 0 0 12px 0;
+  font-size: 26px;
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+  justify-content: center;
+}
+
+.controls select, 
+.controls button {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: var(--glass);
+  color: inherit;
+  cursor: pointer;
+}
+
+.scoreboard {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+  justify-content: center;
+}
+
+.player {
+  background: rgba(255,255,255,0.02);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.turn { padding: 8px 12px; }
+
+#board {
+  display: grid;
+  gap: 6px;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.cell {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.02);
+  border-radius: 8px;
+  font-size: 28px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  border: 2px solid rgba(255,255,255,0.03);
+}
+
+.cell.disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.cell.highlight {
+  background: linear-gradient(90deg, rgba(96,165,250,0.15), rgba(96,165,250,0.06));
+  box-shadow: 0 4px 12px rgba(96,165,250,0.08);
+}
+
+.status {
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.legend {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .cell {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+}

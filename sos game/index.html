@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOS Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>SOS — Two Player Game</h1>
+
+    <section class="controls">
+      <label for="size">Grid size:</label>
+      <select id="size">
+        <option value="3">3 × 3</option>
+        <option value="4">4 × 4</option>
+        <option value="5" selected>5 × 5</option>
+      </select>
+
+      <button id="newGame">New Game</button>
+      <button id="resetScores">Reset Scores</button>
+    </section>
+
+    <section class="scoreboard">
+      <div class="player" id="player1">Player 1 (S/O): <span class="score">0</span></div>
+      <div class="turn">Current: <strong id="currentPlayer">Player 1</strong></div>
+      <div class="player" id="player2">Player 2 (S/O): <span class="score">0</span></div>
+    </section>
+
+    <section id="gameArea">
+      <div id="board" class="board"></div>
+    </section>
+
+    <section class="legend">
+      <p>How to play: On your turn pick any empty cell and place either <strong>S</strong> or <strong>O</strong>. If your move creates one or more "SOS" sequences (horizontal, vertical, or diagonal), you score 1 point per sequence and get another turn. When the board is full, highest score wins.</p>
+    </section>
+
+    <footer id="status" class="status">Ready — start a new game!</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
